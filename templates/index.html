@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#075e54">
+  <title>AI Chatbot</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="chat-app">
+    <header class="chat-header">
+      <div class="avatar" aria-hidden="true">✦</div>
+      <div class="header-copy">
+        <h1>AI Chatbot</h1>
+        <p><span class="status-dot"></span> Powered by Flask</p>
+      </div>
+    </header>
+
+    <section class="chat-messages" id="chat" aria-label="Chat messages" aria-live="polite">
+      <div class="welcome-message" id="welcome">
+        <div class="welcome-icon">✦</div>
+        <h2>Hello, I'm your AI Assistant.</h2>
+        <p>How can I help you today?</p>
+      </div>
+    </section>
+
+    <form class="composer" id="chat-form">
+      <label class="sr-only" for="message-input">Type your message</label>
+      <input
+        type="text"
+        id="message-input"
+        name="message"
+        placeholder="Type here your message..."
+        autocomplete="off"
+        maxlength="4000"
+        required
+      >
+      <button type="submit" id="send-btn" aria-label="Send message">
+        <span>Send</span><span aria-hidden="true">➤</span>
+      </button>
+    </form>
+
+    <footer class="chat-footer">AI Chatbot · Powered by Flask</footer>
+  </main>
+  <script src="{{ url_for('static', filename='chat.js') }}" defer></script>
+</body>
+</html>
